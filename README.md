@@ -13,8 +13,6 @@
 
 ---
 
-> Flags are masked as `[REDACTED]` in the text and blacked out in the screenshots.
-
 ## `$ whoami`
 
 Write-up of an easy boot-to-root lab. The goal was to take back a town's files by compromising the machine behind a ransom portal, and to find out who really runs it. Five flags were hidden across the box.
@@ -109,7 +107,7 @@ In the browser console on the portal page itself (so the session cookie is alrea
 submitScore(1000)
 ```
 
-The server accepted it as a win and redirected to `/vault`, which displayed **flag 1** `[REDACTED]` and a file recovery form.
+The server accepted it as a win and redirected to `/vault`, which displayed **flag 1** `THM{never_trust_a_client_side_scoreboard}` and a file recovery form.
 
 ![Vault with flag 1 and recovery form](images/10-vault-flag1-and-file-recovery-form.png)
 
@@ -172,7 +170,7 @@ Reading the user flag:
 test; cat /home/relay/user.txt
 ```
 
-**Flag 2:** `[REDACTED]`
+**Flag 2:** `THM{the_stream_gives_up_its_files}`
 
 ![user.txt](images/20-flag2-user-txt.png)
 
@@ -182,7 +180,7 @@ Reading the history and the enumeration file:
 test; cat /home/relay/.bash_history /opt/cypher-stream/flag_enum.txt
 ```
 
-The history shows an earlier session: `whoami`, listing directories, reading `keygen.py`, running `python3 keygen.py`, then `su operator`. `flag_enum.txt` holds **flag 3** `[REDACTED]`.
+The history shows an earlier session: `whoami`, listing directories, reading `keygen.py`, running `python3 keygen.py`, then `su operator`. `flag_enum.txt` holds **flag 3** `THM{the_key_was_hiding_in_the_comments}`.
 
 ![bash history and flag_enum.txt](images/21-bash-history-and-flag-enum.png)
 
@@ -267,7 +265,7 @@ Don't make me regret this.
 (Y.)
 ```
 
-It also contained **flag 4** `[REDACTED]`.
+It also contained **flag 4** `THM{same_recipe_every_time}`.
 
 ![README with flag 4 and maintenance directory](images/28-readme-flag4-maintenance-dir.png)
 
@@ -307,7 +305,7 @@ cat /root/*.txt > /tmp/rootcat.txt 2>&1
 chmod 644 /tmp/rootls.txt /tmp/rootcat.txt
 ```
 
-`/root/root.txt` contained **flag 5** `[REDACTED]`.
+`/root/root.txt` contained **flag 5** `THM{the_yeti_trusted_too_soon}`.
 
 ![Root listing and flag 5](images/32-root-ls-and-flag5.png)
 
